@@ -8,25 +8,16 @@ from pathlib import Path
 # which gets projects from get_project_list(), which gets projects from egg storage. We check for directory traversal
 # in egg storage, instead.
 def initialize(cls, config, database, table):
-    dbs_dir = config.get("dbs_dir", "dbs")
-    if dbs_dir == ":memory:":
-        connection_string = dbs_dir
-    else:
-        dbs_path = Path(dbs_dir)
-        if not dbs_path.exists():
-            dbs_path.mkdir(parents=True, exist_ok=True)
-        connection_string = str(dbs_path / f"{database}.db")
-
-    return cls(connection_string, table)
+    pass
 
 
 # https://docs.python.org/3/library/sqlite3.html#sqlite3-adapter-converter-recipes
 def adapt_datetime(val):
-    return val.strftime("%Y-%m-%d %H:%M:%S.%f")
+    pass
 
 
 def convert_datetime(val):
-    return datetime.datetime.strptime(val.decode(), "%Y-%m-%d %H:%M:%S.%f")
+    pass
 
 
 sqlite3.register_adapter(datetime.datetime, adapt_datetime)
@@ -46,10 +37,10 @@ class SqliteMixin:
     # SQLite JSON is enabled by default since 3.38.0 (2022-02-22), and JSONB is available since 3.45.0 (2024-01-15).
     # https://sqlite.org/json1.html
     def encode(self, obj):
-        return sqlite3.Binary(json.dumps(obj).encode("ascii"))
+        pass
 
     def decode(self, obj):
-        return json.loads(bytes(obj).decode("ascii"))
+        pass
 
 
 class JsonSqlitePriorityQueue(SqliteMixin):
@@ -67,42 +58,16 @@ class JsonSqlitePriorityQueue(SqliteMixin):
         )
 
     def put(self, message, priority=0.0):
-        self.conn.execute(
-            f"INSERT INTO {self.table} (priority, message) VALUES (?, ?)",
-            (priority, self.encode(message)),
-        )
-        self.conn.commit()
+        pass
 
     def pop(self):
-        row = self.conn.execute(f"SELECT id, message FROM {self.table} ORDER BY priority DESC LIMIT 1").fetchone()
-        if row is None:
-            return None
-        _id, message = row
-
-        # If a row vanished, try again.
-        if not self.conn.execute(f"DELETE FROM {self.table} WHERE id = ?", (_id,)).rowcount:
-            self.conn.rollback()
-            return self.pop()
-
-        self.conn.commit()
-        return self.decode(message)
+        pass
 
     def remove(self, func):
-        deleted = 0
-        for _id, message in self.conn.execute(f"SELECT id, message FROM {self.table}"):
-            if func(self.decode(message)):
-                # If a row vanished, try again.
-                if not self.conn.execute(f"DELETE FROM {self.table} WHERE id = ?", (_id,)).rowcount:
-                    self.conn.rollback()
-                    return self.remove(func)
-                deleted += 1
-
-        self.conn.commit()
-        return deleted
+        pass
 
     def clear(self):
-        self.conn.execute(f"DELETE FROM {self.table}")
-        self.conn.commit()
+        pass
 
     def __iter__(self):
         return (
@@ -130,22 +95,10 @@ class SqliteFinishedJobs(SqliteMixin):
         )
 
     def add(self, job):
-        self.conn.execute(
-            f"INSERT INTO {self.table} (project, spider, job, start_time, end_time) VALUES (?, ?, ?, ?, ?)",
-            (job.project, job.spider, job.job, job.start_time, job.end_time),
-        )
-        self.conn.commit()
+        pass
 
     def clear(self, finished_to_keep=None):
-        where = ""
-        if finished_to_keep:
-            limit = len(self) - finished_to_keep
-            if limit <= 0:
-                return  # nothing to delete
-            where = f"WHERE id <= (SELECT max(id) FROM (SELECT id FROM {self.table} ORDER BY end_time LIMIT {limit}))"
-
-        self.conn.execute(f"DELETE FROM {self.table} {where}")
-        self.conn.commit()
+        pass
 
     def __iter__(self):
         return (

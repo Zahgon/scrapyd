@@ -18,18 +18,14 @@ class ServerOptions(twistd.ServerOptions):
 
     @property
     def subCommands(self):
-        return []  # remove alternatives to running txapp.py
+        pass
 
     def getUsage(self, width=None):
-        return super().getUsage(width=width)[:-11]  # remove "\nCommands:\n"
+        pass
 
 
 def main():
-    if (len(sys.argv) > 1 and "-v" in sys.argv[1:]) or "--version" in sys.argv[1:]:
-        print(f"Scrapyd {scrapyd.__version__}")
-    else:
-        sys.argv[1:1] = ["-n", "-y", str(Path(scrapyd.__file__).parent / "txapp.py")]
-        twistd.app.run(twistd.runApp, ServerOptions)
+    pass
 
 
 if __name__ == "__main__":

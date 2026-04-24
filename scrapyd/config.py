@@ -31,29 +31,19 @@ class Config:
             self.cp.add_section(self.SECTION)
 
     def get(self, option, default=None):
-        return self._get(self.cp.get, option, default)
+        pass
 
     def getint(self, option, default=None):
-        return self._get(self.cp.getint, option, default)
+        pass
 
     def getfloat(self, option, default=None):
-        return self._get(self.cp.getfloat, option, default)
+        pass
 
     def getboolean(self, option, default=None):
-        return self._get(self.cp.getboolean, option, default)
+        pass
 
     def _get(self, method, option, default):
-        try:
-            return method(self.SECTION, option)
-        except (NoSectionError, NoOptionError):
-            if default is not None:
-                return default
-            raise
+        pass
 
     def items(self, section, default=None):
-        try:
-            return self.cp.items(section)
-        except NoSectionError:
-            if default is not None:
-                return default
-            raise
+        pass

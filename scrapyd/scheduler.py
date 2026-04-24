@@ -11,10 +11,10 @@ class SpiderScheduler:
         self.update_projects()
 
     def schedule(self, project, spider_name, priority=0.0, **spider_args):
-        self.queues[project].add(spider_name, priority=priority, **spider_args)
+        pass
 
     def list_projects(self):
-        return list(self.queues)
+        pass
 
     def update_projects(self):
-        self.queues = get_spider_queues(self.config)
+        pass

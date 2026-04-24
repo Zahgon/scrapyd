@@ -21,9 +21,7 @@ class PublicHTMLRealm:
         self.resource = resource
 
     def requestAvatar(self, avatarId, mind, *interfaces):
-        if IResource in interfaces:
-            return (IResource, self.resource, lambda: None)
-        raise NotImplementedError
+        pass
 
 
 @implementer(ICredentialsChecker)
@@ -35,24 +33,8 @@ class StringCredentialsChecker:
         self.password = password.encode()
 
     def requestAvatarId(self, credentials):
-        if credentials.username == self.username and credentials.password == self.password:
-            return defer.succeed(credentials.username)
-        return defer.fail(error.UnauthorizedLogin())
+        pass
 
 
 def wrap_resource(resource, config):
-    username = os.getenv("SCRAPYD_USERNAME") or config.get("username", "")
-    password = os.getenv("SCRAPYD_PASSWORD") or config.get("password", "")
-    # https://www.rfc-editor.org/rfc/rfc2617#section-2
-    if ":" in username:
-        raise InvalidUsernameError
-
-    if username and password:
-        log.info("Basic authentication enabled")
-        return HTTPAuthSessionWrapper(
-            Portal(PublicHTMLRealm(resource), [StringCredentialsChecker(username, password)]),
-            [BasicCredentialFactory(b"Scrapyd")],
-        )
-
-    log.info("Basic authentication disabled as either `username` or `password` is unset")
-    return resource
+    pass

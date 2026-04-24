@@ -17,11 +17,10 @@ class MemoryJobStorage:
         self.finished_to_keep = config.getint("finished_to_keep", 100)
 
     def add(self, job):
-        self.jobs.append(job)
-        del self.jobs[: -self.finished_to_keep]  # keep last x finished jobs
+        pass
 
     def list(self):
-        return list(self)
+        pass
 
     def __len__(self):
         return len(self.jobs)
@@ -37,11 +36,10 @@ class SqliteJobStorage:
         self.finished_to_keep = config.getint("finished_to_keep", 100)
 
     def add(self, job):
-        self.jobs.add(job)
-        self.jobs.clear(self.finished_to_keep)
+        pass
 
     def list(self):
-        return list(self)
+        pass
 
     def __len__(self):
         return len(self.jobs)
